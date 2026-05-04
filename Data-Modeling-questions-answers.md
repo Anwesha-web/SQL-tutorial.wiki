@@ -9,6 +9,12 @@
 > I start by understanding the business objective and defining key KPIs like revenue, transactions, active customers, and branch performance. Then I explore the data, perform data quality checks, build a star schema model in Power BI, and analyze trends using SQL such as daily transactions, active customers, and branch performance. Then I identify patterns or anomalies by breaking metrics into components like volume and value.
 Finally, I create dashboards in Power BI and focus on delivering actionable insights to support business decisions.
 
+Identify trends, drops, anomalies
+Break metrics:
+Revenue = Price × Volume
+Example:
+Drop due to fewer transactions or lower value
+
 ---
 
 ## ❓2. Where do you fetch data from?
