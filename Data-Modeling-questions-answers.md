@@ -82,7 +82,93 @@ I build a star schema model in Power BI by connecting the transaction fact table
 
 ---
 
-## ❓10. How do you analyze the data using SQL?
+## ❓10. What is Star Schema?
+
+**Answer:**
+
+Star schema is a data modeling technique where a central fact table is connected to multiple dimension tables. It is optimized for fast querying and is widely used in data warehousing and BI tools.
+
+---
+
+## ❓11. Star Schema vs Snowflake Schema?
+
+**Answer:**
+
+- Star Schema → Denormalized, simpler, faster queries  
+- Snowflake Schema → Normalized, more complex, saves storage  
+
+In BI tools like Power BI, star schema is preferred for performance and simplicity.
+
+---
+
+## ❓12. What is a Fact Table?
+
+**Answer:**
+
+A fact table contains measurable business data such as transactions, revenue, or quantities. It is usually large and contains foreign keys linking to dimension tables.
+
+---
+
+## ❓13. What is a Dimension Table?
+
+**Answer:**
+
+Dimension tables contain descriptive attributes like customer details, branch info, or date information. They provide context to the fact table.
+
+---
+
+## ❓14. What is Granularity in data modeling?
+
+**Answer:**
+
+Granularity refers to the level of detail in data. For example, transaction-level data has high granularity because each row represents a single event.
+
+---
+
+## ❓15. What is a Primary Key and Foreign Key?
+
+**Answer:**
+
+- Primary Key → Uniquely identifies a record in a table  
+- Foreign Key → Links one table to another (used in relationships)
+
+---
+
+## ❓16. What is Cardinality in Power BI?
+
+**Answer:**
+
+Cardinality defines the relationship between tables:
+
+- One-to-Many (most common in star schema)  
+- Many-to-One  
+- Many-to-Many (avoid unless necessary)
+
+---
+
+## ❓17. What is Normalization vs Denormalization?
+
+**Answer:**
+
+- Normalization → Splitting data into multiple tables to reduce redundancy  
+- Denormalization → Combining tables to improve query performance  
+
+Data warehouses typically use denormalization (star schema).
+
+---
+
+## ❓18. What is Slowly Changing Dimension (SCD)?
+
+**Answer:**
+
+SCD handles changes in dimension data over time.
+
+- Type 1 → Overwrite old data  
+- Type 2 → Maintain history (new row added)
+
+---
+
+## ❓19. How do you analyze the data using SQL?
 
 **Answer:**
 
@@ -90,7 +176,7 @@ I perform exploratory analysis using SQL by aggregating transaction data to calc
 
 ---
 
-## ❓11. Give example SQL queries you used
+## ❓20. Give example SQL queries you used
 
 **Answer:**
 
@@ -111,7 +197,7 @@ Branch Performance:
 
 ---
 
-## ❓12. How do you use Power BI?
+## ❓21. How do you use Power BI?
 
 **Answer:**
 
@@ -119,7 +205,7 @@ I connect Power BI to the data warehouse, load tables, create relationships, def
 
 ---
 
-## ❓13. Do you rebuild the data model daily?
+## ❓22. Do you rebuild the data model daily?
 
 **Answer:**
 
@@ -127,7 +213,7 @@ No, the data model is built once. I only refresh the data daily. The model is up
 
 ---
 
-## ❓14. What happens during daily refresh?
+## ❓23. What happens during daily refresh?
 
 **Answer:**
 
@@ -135,7 +221,7 @@ Power BI fetches the latest data from the warehouse while retaining existing rel
 
 ---
 
-## ❓15. What is most important in your analysis?
+## ❓24. What is most important in your analysis?
 
 **Answer:**
 
@@ -143,7 +229,7 @@ I focus on converting data into actionable insights by identifying trends, anoma
 
 ---
 
-## ❓16. Give a structured project summary
+## ❓25. Give a structured project summary
 
 **Answer:**
 
