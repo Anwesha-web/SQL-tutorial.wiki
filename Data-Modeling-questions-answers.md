@@ -252,7 +252,7 @@ The transaction table was refreshed daily, while other tables followed increment
 I analyzed customer activity, transaction trends, and branch performance using SQL and Power BI, and created dashboards with KPIs and filters.
 
 7. Business Impact  
-I identified patterns, trends, and anomalies and converted them into actionable insights to support business decision-making.
+I identified root causes, trends, and anomalies and converted them into actionable insights to support business decision-making.
 
 ---
 
