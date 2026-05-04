@@ -1,4 +1,4 @@
-# 🎯 Data/BI Analyst – Full Interview Q&A
+# 🎯 Data/BI Analyst – Data Modeling Interview Q&A
 
 ---
 
