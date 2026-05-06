@@ -13,6 +13,65 @@ Advanced KPI queries using:
 
 ---
 
+---
+
+## financials
+- transaction_id
+- transaction_date
+- revenue
+- cost
+- branch
+
+---
+
+## customers
+- customer_id
+- customer_name
+- region
+- join_date
+
+---
+
+## loans
+- loan_id
+- customer_id
+- loan_amount
+- loan_type
+- interest_rate
+- loan_date
+- close_date
+- loan_status
+- days_past_due
+
+---
+
+## payments
+- payment_id
+- loan_id
+- payment_date
+- payment_amount
+
+---
+
+## support_tickets
+- ticket_id
+- customer_id
+- ticket_open_time
+- first_response_time
+- ticket_close_time
+- resolution_time
+- sla_time
+- status
+
+---
+
+## transactions
+- txn_id
+- customer_id
+- txn_date
+- txn_type
+- amount
+
 # 🏦 BFSI KPI QUERIES
 
 ---
