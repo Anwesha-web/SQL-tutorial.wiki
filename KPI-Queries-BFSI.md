@@ -45,7 +45,7 @@ FROM (
 **Full Form:** Non-Performing Assets  
 ```sql
 SELECT 
-    SUM(CASE WHEN status = 'NPA' THEN loan_amount ELSE 0 END) * 100.0
+    SUM(CASE WHEN days_past_due > 90 THEN loan_amount ELSE 0 END) * 100.0 
     / SUM(loan_amount) AS npa_ratio
 FROM loans;
 ```
