@@ -962,3 +962,255 @@ Faster response improves customer experience
 “I built BFSI KPI queries using SQL including financial reporting metrics, portfolio exposure analysis, risk KPIs using standard deviation and Z-score, loan performance tracking, and SLA monitoring using trend and time-based analysis.”
 
 ---
+
+# 📊 Variance Analysis in Banking using SQL
+
+Variance analysis = comparing **Actual vs Expected / Previous / Target values**
+
+Used in banking for:
+- Revenue tracking
+- Loan performance
+- Deposit growth
+- Risk monitoring
+
+---
+
+# 🏦 1. Revenue Variance (Actual vs Target)
+
+## 🎯 Objective:
+Compare actual revenue with target revenue per branch/month
+
+## 📌 Table:
+branch_revenue
+
+| branch_id | month | actual_revenue | target_revenue |
+|----------|------|----------------|----------------|
+
+---
+
+## ✅ SQL Query: Revenue Variance
+
+SELECT 
+    branch_id,
+    month,
+    actual_revenue,
+    target_revenue,
+    (actual_revenue - target_revenue) AS variance,
+    ROUND(
+        (actual_revenue - target_revenue) * 100.0 / target_revenue, 2
+    ) AS variance_pct
+FROM branch_revenue;
+
+---
+
+## 📤 Sample Output:
+
+| branch_id | month | actual_revenue | target_revenue | variance | variance_pct |
+|----------|--------|----------------|----------------|----------|--------------|
+| B101     | Jan    | 120000         | 100000         | 20000    | 20%          |
+| B102     | Jan    | 90000          | 100000         | -10000   | -10%         |
+
+---
+
+## 💡 Why this is important:
+- Helps track branch performance vs goals  
+- Negative variance → underperformance  
+- Positive variance → exceeding targets  
+
+---
+
+# 💳 2. Transaction Volume Variance (MoM)
+
+## 🎯 Objective:
+Compare current month transactions with previous month
+
+## 📌 Table:
+transactions
+
+| txn_id | txn_date | amount |
+|--------|----------|--------|
+
+---
+
+## ✅ SQL Query: Month-over-Month Variance
+
+WITH monthly_txn AS (
+    SELECT 
+        DATE_TRUNC('month', txn_date) AS month,
+        COUNT(*) AS total_txn
+    FROM transactions
+    GROUP BY DATE_TRUNC('month', txn_date)
+)
+
+SELECT 
+    month,
+    total_txn,
+    LAG(total_txn) OVER (ORDER BY month) AS prev_month_txn,
+    (total_txn - LAG(total_txn) OVER (ORDER BY month)) AS variance
+FROM monthly_txn;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_txn | prev_month_txn | variance |
+|------|----------|----------------|----------|
+| Jan  | 5000     | NULL           | NULL     |
+| Feb  | 6500     | 5000           | 1500     |
+
+---
+
+## 💡 Why this is important:
+- Detects growth or drop in customer activity  
+- Helps identify seasonal trends or issues  
+
+---
+
+# 🏦 3. Loan Portfolio Variance (Current vs Previous)
+
+## 🎯 Objective:
+Track change in total loan portfolio
+
+## 📌 Table:
+loans
+
+| loan_id | disbursement_date | loan_amount |
+|--------|-------------------|-------------|
+
+---
+
+## ✅ SQL Query: Portfolio Growth Variance
+
+WITH monthly_loans AS (
+    SELECT 
+        DATE_TRUNC('month', disbursement_date) AS month,
+        SUM(loan_amount) AS total_loan
+    FROM loans
+    GROUP BY DATE_TRUNC('month', disbursement_date)
+)
+
+SELECT 
+    month,
+    total_loan,
+    LAG(total_loan) OVER (ORDER BY month) AS prev_loan,
+    (total_loan - LAG(total_loan) OVER (ORDER BY month)) AS variance
+FROM monthly_loans;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_loan | prev_loan | variance |
+|------|-----------|----------|----------|
+| Jan  | 5000000  | NULL     | NULL     |
+| Feb  | 6000000  | 5000000  | 1000000  |
+
+---
+
+## 💡 Why this is important:
+- Tracks loan book growth  
+- Sudden spikes may indicate aggressive lending (risk)
+
+---
+
+# ⚠️ 4. NPA (Non-Performing Asset) Variance
+
+## 🎯 Objective:
+Compare bad loans month-over-month
+
+## 📌 Table:
+loan_status
+
+| loan_id | month | status | loan_amount |
+|--------|------|--------|-------------|
+
+---
+
+## ✅ SQL Query: NPA Variance
+
+WITH npa_data AS (
+    SELECT 
+        month,
+        SUM(CASE WHEN status = 'NPA' THEN loan_amount ELSE 0 END) AS npa_amount
+    FROM loan_status
+    GROUP BY month
+)
+
+SELECT 
+    month,
+    npa_amount,
+    LAG(npa_amount) OVER (ORDER BY month) AS prev_npa,
+    (npa_amount - LAG(npa_amount) OVER (ORDER BY month)) AS variance
+FROM npa_data;
+
+---
+
+## 📤 Sample Output:
+
+| month | npa_amount | prev_npa | variance |
+|------|-----------|----------|----------|
+| Jan  | 500000    | NULL     | NULL     |
+| Feb  | 800000    | 500000   | 300000   |
+
+---
+
+## 💡 Why this is important:
+- Rising NPA = higher credit risk  
+- Critical KPI for banks  
+
+---
+
+# 💰 5. Deposit Growth Variance
+
+## 🎯 Objective:
+Track increase/decrease in deposits
+
+## 📌 Table:
+deposits
+
+| account_id | date | deposit_amount |
+|------------|------|----------------|
+
+---
+
+## ✅ SQL Query: Deposit Variance
+
+WITH monthly_deposits AS (
+    SELECT 
+        DATE_TRUNC('month', date) AS month,
+        SUM(deposit_amount) AS total_deposit
+    FROM deposits
+    GROUP BY DATE_TRUNC('month', date)
+)
+
+SELECT 
+    month,
+    total_deposit,
+    LAG(total_deposit) OVER (ORDER BY month) AS prev_deposit,
+    (total_deposit - LAG(total_deposit) OVER (ORDER BY month)) AS variance
+FROM monthly_deposits;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_deposit | prev_deposit | variance |
+|------|---------------|--------------|----------|
+| Jan  | 10000000      | NULL         | NULL     |
+| Feb  | 12000000      | 10000000     | 2000000  |
+
+---
+
+## 💡 Why this is important:
+- Indicates bank liquidity growth  
+- Helps treasury planning  
+
+---
+
+# 🧠 Interview Tip
+
+#variance analysis
+
+“What is variance analysis in banking?”
+
+Variance analysis compares actual performance with targets or previous periods. It helps identify deviations in KPIs like revenue, loan portfolio, deposits, and NPAs. SQL window functions like LAG are used to calculate these differences for decision-making and risk monitoring.
