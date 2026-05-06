@@ -163,6 +163,15 @@ GROUP BY loan_type;
 
 ---
 
+### ✅ KPI: Loan Portfolio Health by Status
+```sql
+SELECT 
+    status,
+    COUNT(*) AS loans
+FROM loans
+GROUP BY status;
+```
+
 ### ✅ KPI: Top 10% High-Value Customers
 ```sql
 SELECT *
