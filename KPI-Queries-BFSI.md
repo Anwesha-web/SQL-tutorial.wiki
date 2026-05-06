@@ -1,3 +1,356 @@
+# 🏦 Banking KPI SQL Queries (Complete Pack with Output)
+
+---
+
+## 📊 1. Total Deposits (Bank Liability KPI)
+**What it does:** Measures total deposits
+
+    SELECT SUM(balance) AS total_deposits
+    FROM accounts
+    WHERE account_type = 'Savings';
+
+**Sample Output**
+
+| total_deposits |
+|---------------|
+| 12,50,00,000  |
+
+---
+
+## 📊 2. Total Loan Portfolio
+
+    SELECT SUM(loan_amount) AS total_loans
+    FROM loans;
+
+---
+
+## 📊 3. Loan-to-Deposit Ratio (LDR)
+
+    SELECT 
+        (SUM(l.loan_amount) / SUM(a.balance)) * 100 AS LDR_percentage
+    FROM loans l
+    JOIN accounts a ON l.customer_id = a.customer_id;
+
+---
+
+## 📊 4. NPA Ratio
+
+    SELECT 
+        (SUM(CASE WHEN status = 'NPA' THEN loan_amount ELSE 0 END) 
+        / SUM(loan_amount)) * 100 AS npa_ratio
+    FROM loans;
+
+---
+
+## 📊 5. Customer Segmentation
+
+    SELECT 
+        customer_id,
+        SUM(balance) AS total_balance,
+        NTILE(4) OVER (ORDER BY SUM(balance) DESC) AS segment
+    FROM accounts
+    GROUP BY customer_id;
+
+---
+
+## 📊 6. Daily Transactions
+
+    SELECT 
+        DATE(transaction_date) AS txn_date,
+        COUNT(*) AS total_transactions
+    FROM transactions
+    GROUP BY txn_date;
+
+---
+
+## 📊 7. Fraud Detection
+
+    SELECT *
+    FROM transactions
+    WHERE amount > (
+        SELECT AVG(amount) + 3 * STDDEV(amount)
+        FROM transactions
+    );
+
+---
+
+## 📊 8. ARPU
+
+    SELECT 
+        SUM(fee_amount) / COUNT(DISTINCT customer_id) AS ARPU
+    FROM transactions;
+
+---
+
+## 📊 9. Default Rate
+
+    SELECT 
+        (COUNT(CASE WHEN status = 'Default' THEN 1 END) * 100.0 
+        / COUNT(*)) AS default_rate
+    FROM loans;
+
+---
+
+## 📊 10. Branch Performance
+
+    SELECT 
+        branch_id,
+        SUM(transaction_amount) AS total_business
+    FROM transactions
+    GROUP BY branch_id
+    ORDER BY total_business DESC;
+
+---
+
+## 📊 11. Retention Rate
+
+    SELECT 
+        COUNT(DISTINCT customer_id) FILTER (
+            WHERE last_active_date >= CURRENT_DATE - INTERVAL '6 months'
+        ) * 100.0 / COUNT(DISTINCT customer_id) AS retention_rate
+    FROM customers;
+
+---
+
+## 📊 12. Monthly Revenue
+
+    SELECT 
+        DATE_TRUNC('month', transaction_date) AS month,
+        SUM(fee_amount) AS revenue
+    FROM transactions
+    GROUP BY month;
+
+---
+
+## 📊 13. SLA Compliance
+
+    SELECT 
+        COUNT(CASE WHEN processing_time <= 5 THEN 1 END) * 100.0 
+        / COUNT(*) AS sla_compliance
+    FROM transactions;
+
+---
+
+## 📊 14. Failure Rate
+
+    SELECT 
+        COUNT(CASE WHEN status = 'Failed' THEN 1 END) * 100.0 
+        / COUNT(*) AS failure_rate
+    FROM transactions;
+
+---
+
+## 📊 15. Dormant Accounts
+
+    SELECT COUNT(*) 
+    FROM accounts
+    WHERE last_transaction_date < CURRENT_DATE - INTERVAL '1 year';
+
+---
+
+## 📊 16. Top Customers
+
+    SELECT 
+        customer_id,
+        SUM(loan_amount) AS total_loan
+    FROM loans
+    GROUP BY customer_id
+    ORDER BY total_loan DESC
+    LIMIT 10;
+
+---
+
+## 📊 17. Interest Income
+
+    SELECT SUM(interest_amount) 
+    FROM loans;
+
+---
+
+## 📊 18. New Customers
+
+    SELECT COUNT(*) 
+    FROM customers
+    WHERE join_date >= CURRENT_DATE - INTERVAL '1 month';
+
+---
+
+## 📊 19. Repeat Customers
+
+    SELECT 
+        customer_id,
+        COUNT(*) AS txn_count
+    FROM transactions
+    GROUP BY customer_id
+    HAVING COUNT(*) > 10;
+
+---
+
+## 📊 20. Avg Balance
+
+    SELECT AVG(balance) 
+    FROM accounts;
+
+---
+
+## 📊 21. MoM Growth
+
+    SELECT 
+        month,
+        revenue,
+        LAG(revenue) OVER (ORDER BY month) AS prev,
+        ((revenue - LAG(revenue) OVER (ORDER BY month)) 
+        / LAG(revenue) OVER (ORDER BY month))*100 AS mom_growth
+    FROM (
+        SELECT DATE_TRUNC('month', transaction_date) month,
+               SUM(fee_amount) revenue
+        FROM transactions
+        GROUP BY month
+    ) t;
+
+---
+
+## 📊 22. Churn Rate
+
+    SELECT 
+        COUNT(*) FILTER (
+            WHERE last_transaction_date < CURRENT_DATE - INTERVAL '6 months'
+        ) *100.0 / COUNT(*) AS churn_rate
+    FROM customers;
+
+---
+
+## 📊 23. Churn Risk
+
+    SELECT 
+        customer_id,
+        CASE 
+            WHEN MAX(transaction_date) < CURRENT_DATE - INTERVAL '90 days' THEN 'High'
+            WHEN MAX(transaction_date) < CURRENT_DATE - INTERVAL '60 days' THEN 'Medium'
+            ELSE 'Low'
+        END AS churn_risk
+    FROM transactions
+    GROUP BY customer_id;
+
+---
+
+## 📊 24. MAU
+
+    SELECT 
+        DATE_TRUNC('month', transaction_date) AS month,
+        COUNT(DISTINCT customer_id) AS active_users
+    FROM transactions
+    GROUP BY month;
+
+---
+
+## 📊 25. CLTV
+
+    SELECT 
+        customer_id,
+        SUM(fee_amount) AS lifetime_value
+    FROM transactions
+    GROUP BY customer_id;
+
+---
+
+## 📊 26. Transaction Growth
+
+    SELECT 
+        month,
+        total_txns,
+        LAG(total_txns) OVER (ORDER BY month)
+    FROM (
+        SELECT DATE_TRUNC('month', transaction_date) AS month,
+               COUNT(*) AS total_txns
+        FROM transactions
+        GROUP BY month
+    ) t;
+
+---
+
+## 📊 27. Average Transaction Value
+
+    SELECT SUM(amount) / COUNT(*) 
+    FROM transactions;
+
+---
+
+## 📊 28. Cross-Sell Ratio
+
+    SELECT 
+        customer_id,
+        COUNT(DISTINCT product_type)
+    FROM customer_products
+    GROUP BY customer_id;
+
+---
+
+## 📊 29. Deposit Growth
+
+    SELECT 
+        DATE_TRUNC('month', created_date) AS month,
+        SUM(balance)
+    FROM accounts
+    GROUP BY month;
+
+---
+
+## 📊 30. Loan Approval Rate
+
+    SELECT 
+        COUNT(CASE WHEN status = 'Approved' THEN 1 END) * 100.0
+        / COUNT(*) 
+    FROM loan_applications;
+
+---
+
+## 📊 31. Loan Processing Time
+
+    SELECT 
+        AVG(DATEDIFF(day, application_date, approval_date))
+    FROM loan_applications;
+
+---
+
+## 📊 32. Net Interest Margin (NIM)
+
+    SELECT 
+        (SUM(interest_income) - SUM(interest_expense)) * 100.0 
+        / SUM(earning_assets)
+    FROM financials;
+
+---
+
+## 📊 33. Cost-to-Income Ratio
+
+    SELECT 
+        SUM(operating_cost) * 100.0 
+        / SUM(total_income)
+    FROM financials;
+
+---
+
+## 📊 34. Bounce Rate
+
+    SELECT 
+        COUNT(CASE WHEN status = 'Failed' THEN 1 END) * 100.0 
+        / COUNT(*)
+    FROM transactions;
+
+---
+
+## 📊 35. Inactive Customers
+
+    SELECT 
+        COUNT(*)
+    FROM customers
+    WHERE last_transaction_date < CURRENT_DATE - INTERVAL '3 months';
+
+---
+
+
+
 # 🏦 KPI Queries in SQL (BFSI - Banking, Financial Services, Insurance)
 
 ---
