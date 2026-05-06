@@ -1214,3 +1214,265 @@ FROM monthly_deposits;
 “What is variance analysis in banking?”
 
 Variance analysis compares actual performance with targets or previous periods. It helps identify deviations in KPIs like revenue, loan portfolio, deposits, and NPAs. SQL window functions like LAG are used to calculate these differences for decision-making and risk monitoring.
+
+
+#Trend Analysis
+# 📈 Trend Analysis in Banking using SQL
+
+Trend analysis = analyzing data over time to identify **patterns, growth, or decline**
+
+Used in banking for:
+- Revenue trends
+- Transaction behavior
+- Loan growth
+- NPA trends
+- Deposit patterns
+
+---
+
+# 🏦 1. Revenue Trend (Monthly)
+
+## 🎯 Objective:
+Analyze revenue growth over time
+
+## 📌 Table:
+branch_revenue
+
+| branch_id | date | revenue |
+|----------|------|---------|
+
+---
+
+## ✅ SQL Query: Monthly Revenue Trend
+
+SELECT 
+    DATE_TRUNC('month', date) AS month,
+    SUM(revenue) AS total_revenue
+FROM branch_revenue
+GROUP BY DATE_TRUNC('month', date)
+ORDER BY month;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_revenue |
+|------|---------------|
+| Jan  | 1000000       |
+| Feb  | 1200000       |
+| Mar  | 1500000       |
+
+---
+
+## 💡 Why this is important:
+- Identifies growth or decline in revenue  
+- Helps in financial planning and forecasting  
+
+---
+
+# 💳 2. Transaction Trend (Daily)
+
+## 🎯 Objective:
+Track daily transaction volume
+
+## 📌 Table:
+transactions
+
+| txn_id | txn_date | amount |
+|--------|----------|--------|
+
+---
+
+## ✅ SQL Query: Daily Transaction Trend
+
+SELECT 
+    txn_date,
+    COUNT(*) AS total_txn,
+    SUM(amount) AS total_amount
+FROM transactions
+GROUP BY txn_date
+ORDER BY txn_date;
+
+---
+
+## 📤 Sample Output:
+
+| txn_date | total_txn | total_amount |
+|----------|----------|--------------|
+| 01-Jan   | 200      | 500000       |
+| 02-Jan   | 250      | 600000       |
+
+---
+
+## 💡 Why this is important:
+- Detects spikes or drops in activity  
+- Useful for fraud monitoring and operations  
+
+---
+
+# 🏦 3. Loan Disbursement Trend
+
+## 🎯 Objective:
+Analyze how loans are growing over time
+
+## 📌 Table:
+loans
+
+| loan_id | disbursement_date | loan_amount |
+|--------|-------------------|-------------|
+
+---
+
+## ✅ SQL Query: Monthly Loan Trend
+
+SELECT 
+    DATE_TRUNC('month', disbursement_date) AS month,
+    SUM(loan_amount) AS total_loan
+FROM loans
+GROUP BY DATE_TRUNC('month', disbursement_date)
+ORDER BY month;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_loan |
+|------|------------|
+| Jan  | 5000000    |
+| Feb  | 7000000    |
+| Mar  | 6500000    |
+
+---
+
+## 💡 Why this is important:
+- Shows lending growth trends  
+- Helps detect aggressive or slow lending periods  
+
+---
+
+# ⚠️ 4. NPA Trend
+
+## 🎯 Objective:
+Track bad loans over time
+
+## 📌 Table:
+loan_status
+
+| loan_id | month | status | loan_amount |
+|--------|------|--------|-------------|
+
+---
+
+## ✅ SQL Query: NPA Trend
+
+SELECT 
+    month,
+    SUM(CASE WHEN status = 'NPA' THEN loan_amount ELSE 0 END) AS npa_amount
+FROM loan_status
+GROUP BY month
+ORDER BY month;
+
+---
+
+## 📤 Sample Output:
+
+| month | npa_amount |
+|------|------------|
+| Jan  | 500000     |
+| Feb  | 800000     |
+| Mar  | 900000     |
+
+---
+
+## 💡 Why this is important:
+- Rising trend indicates increasing credit risk  
+- Critical for risk monitoring  
+
+---
+
+# 💰 5. Deposit Trend
+
+## 🎯 Objective:
+Analyze deposit growth over time
+
+## 📌 Table:
+deposits
+
+| account_id | date | deposit_amount |
+|------------|------|----------------|
+
+---
+
+## ✅ SQL Query: Monthly Deposit Trend
+
+SELECT 
+    DATE_TRUNC('month', date) AS month,
+    SUM(deposit_amount) AS total_deposit
+FROM deposits
+GROUP BY DATE_TRUNC('month', date)
+ORDER BY month;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_deposit |
+|------|---------------|
+| Jan  | 10000000      |
+| Feb  | 12000000      |
+| Mar  | 15000000      |
+
+---
+
+## 💡 Why this is important:
+- Indicates liquidity growth  
+- Helps in treasury and fund management  
+
+---
+
+# 📊 6. Moving Average Trend (Advanced)
+
+## 🎯 Objective:
+Smooth fluctuations and identify real trend
+
+## 📌 Table:
+transactions
+
+---
+
+## ✅ SQL Query: 3-Month Moving Average
+
+SELECT 
+    DATE_TRUNC('month', txn_date) AS month,
+    SUM(amount) AS total_amount,
+    AVG(SUM(amount)) OVER (
+        ORDER BY DATE_TRUNC('month', txn_date)
+        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+    ) AS moving_avg_3_month
+FROM transactions
+GROUP BY DATE_TRUNC('month', txn_date)
+ORDER BY month;
+
+---
+
+## 📤 Sample Output:
+
+| month | total_amount | moving_avg_3_month |
+|------|--------------|--------------------|
+| Jan  | 1000000      | 1000000            |
+| Feb  | 1200000      | 1100000            |
+| Mar  | 1500000      | 1233333            |
+
+---
+
+## 💡 Why this is important:
+- Removes short-term fluctuations  
+- Helps identify true trend direction  
+
+---
+
+# 🧠 Interview Tip
+
+“What is trend analysis in banking?”
+
+Trend analysis is used to analyze data over time to identify patterns such as growth, decline, or seasonality in KPIs like revenue, transactions, loans, deposits, and NPAs. SQL aggregations and window functions help track these trends for better forecasting and decision-making.
