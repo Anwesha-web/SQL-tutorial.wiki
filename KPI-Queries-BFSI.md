@@ -370,9 +370,16 @@ WHERE status = 'Success';
 
 ## 28. Cross-Sell Ratio
 ```sql
-SELECT AVG(product_count) AS avg_products
+-- Cross-Sell Ratio
+-- Measures how many customers are using multiple products/services
+
+SELECT 
+    COUNT(CASE WHEN product_count > 1 THEN customer_id END) * 100.0
+    / COUNT(*) AS cross_sell_ratio
 FROM (
-    SELECT customer_id, COUNT(DISTINCT product_type) AS product_count
+    SELECT 
+        customer_id,
+        COUNT(DISTINCT product_type) AS product_count
     FROM customer_products
     GROUP BY customer_id
 ) t;
