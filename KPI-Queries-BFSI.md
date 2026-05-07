@@ -469,8 +469,19 @@ FROM (
     HAVING MAX(transaction_date) < CURRENT_DATE - INTERVAL '30 days'
 ) t;
 ```
-**Why it matters:** Reactivation campaigns
+OR
 
+```sql
+WITH last_txn AS (
+    SELECT customer_id, MAX(transaction_date) AS last_txn_date
+    FROM transactions
+    GROUP BY customer_id
+)
+SELECT COUNT(*) AS inactive_customers
+FROM last_txn
+WHERE last_txn_date < CURRENT_DATE - INTERVAL '3 months';
+**Why it matters:** Reactivation campaigns
+```
 ---
 
 
