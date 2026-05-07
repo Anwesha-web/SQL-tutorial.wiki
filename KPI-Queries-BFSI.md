@@ -462,8 +462,12 @@ FROM transactions;
 ## 35. Inactive Customers
 ```sql
 SELECT COUNT(*) AS inactive_customers
-FROM transactions
-WHERE MAX(transaction_date) < CURRENT_DATE - INTERVAL '3 months';
+FROM (
+    SELECT customer_id
+    FROM transactions
+    GROUP BY customer_id
+    HAVING MAX(transaction_date) < CURRENT_DATE - INTERVAL '30 days'
+) t;
 ```
 **Why it matters:** Reactivation campaigns
 
