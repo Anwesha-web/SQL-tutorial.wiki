@@ -6,6 +6,34 @@
 
 ---
 
+Find customers whose balance is above average in their branch:
+```sql
+SELECT a1.customer_id,
+       a1.branch_id,
+       a1.balance
+FROM accounts a1
+WHERE balance > (
+    SELECT AVG(a2.balance)
+    FROM accounts a2
+    WHERE a2.branch_id = a1.branch_id
+);```
+
+Or 
+
+```sql
+SELECT customer_id,
+       branch_id,
+       balance
+FROM (
+    SELECT customer_id,
+           branch_id,
+           balance,
+           AVG(balance) OVER(PARTITION BY branch_id) avg_balance
+    FROM accounts
+) t
+WHERE balance > avg_balance;
+```
+
 ## 1. Total Deposits (TD)
 **Full Form:** Total Deposits  
 ```sql
